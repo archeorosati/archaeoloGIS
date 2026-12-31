@@ -744,6 +744,7 @@ footer{padding-top:40px;padding-bottom:48px;font-size:.92rem;color:var(--soft)}
 .app #near td:last-child{overflow-wrap:anywhere}.app fieldset input[type=number]{width:78px}.app #units th,.app #units td{padding-right:14px;font-size:.85rem}.app #units table{margin:0;width:100%}.app #units td:last-child,.app #units th:last-child{padding-right:0}
 @media(max-width:1180px){.app .tool{grid-template-columns:270px minmax(0,1fr) 340px}.app #near tr{grid-template-columns:5.8em 5em minmax(0,1fr)}}
 @media(max-width:900px){#map{min-height:420px}.app #bar{gap:10px;padding:0 10px}.app #bar b,.app #bar .btn{display:none}.app #bar .lang{margin-right:auto}.app #bar .lang button{padding:8px 7px;font-size:.9rem;white-space:nowrap}.app #bar a{font-size:.85rem}.app .tool{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,52fr) 44px minmax(0,48fr)}.app #map{grid-row:1;order:0}.app .panel,.app #side{grid-row:3;grid-column:1;border:0}.app #tabs{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;top:calc(56px + (100% - 100px)*.52);height:44px;z-index:4}.app #tabs button{justify-content:center;border:0;border-block:1px solid var(--line);background:var(--stone)}.app #tabs button[aria-pressed=true]{background:var(--fire);color:#fff}.app[data-tab=set] #side,.app[data-tab=res] .panel{display:none}.app .scroll{max-height:none}}
+#thanks{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:20;display:flex;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);padding:6px 6px 6px 16px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--ochre);box-shadow:0 3px 12px rgba(46,29,18,.16);font-size:.95rem;line-height:1.4}#thanks button{border:0;min-height:36px;padding:4px 10px;font-size:1.2rem;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -754,6 +755,7 @@ footer{padding-top:40px;padding-bottom:48px;font-size:.92rem;color:var(--soft)}
 <a class="btn main" id="open" href="?app" target="_blank" data-t="open">Open the tool full screen</a>
 </header>
 <div id="bar"><b>ArchaeoloGIS</b><a id="give2" href="./#support" target="_blank" data-t="give2">Support this tool</a><a class="btn" href="./" data-t="close">Back to the page</a></div>
+<div id="thanks" role="status" hidden><span id="thanksT"></span><button type="button" id="thanksX" aria-label="Close">×</button></div>
 <div id="tabs"><button type="button" data-tab="set" data-t="tSet">Settings</button><button type="button" data-tab="res" data-t="tRes">Results</button></div>
 <main>
 <div class="w"><div class="tool">
@@ -763,6 +765,7 @@ footer{padding-top:40px;padding-bottom:48px;font-size:.92rem;color:var(--soft)}
 <button type="button" id="undo" data-t="undo" hidden>Undo point</button>
 <input type="file" id="file" accept=".geojson,.json,.gpx,.kml"><label data-t="load" class="btn" for="file">Load a road in GeoJSON</label>
 <button type="button" id="sample" data-t="sample">Via Appia example</button>
+<button type="button" id="wipe" data-t="wipe">Clear the map</button>
 </div>
 <p data-t="drop" class="small" style="margin:-8px 0 0">You can also drop the file on the map. GPX and KML work too.</p>
 <label><input type="checkbox" id="snap" checked><span data-t="snap">Snap the drawing to places and roads</span></label>
@@ -913,7 +916,7 @@ en: {
   big: "This file is larger than 30 MB. Simplify the line and try again.", invalid: "This is not a valid GeoJSON, GPX or KML file.",
   click: "Click the map along the road, starting from the city you count from. Double-click to finish.", done: "Road finished. You can export the points.", two: "A road needs at least two points, so the previous one is back.",
   ex: "Example: the Via Appia from the Porta Appia, near the first milestone, to Terracina.", saved: "Saved. If it was useful, you can ", savedLink: "support this tool", savedEnd: ".", start: "Start",
-  appBig: "This road is too large to pass on. Open the full screen view and load the file there.", seek: "Find an ancient place", noHit: "No place with this name.", rMain: "Main road", rMinor: "Secondary road", rSure: "certain course", rConj: "conjectured course", rHyp: "hypothetical course", walls: "Walls of Rome", wA: "Aurelian Walls, AD 270\u2013275", wH: "Servian Walls, 4th century BC, hypothetical course", wT: "Servian Walls, surviving or recorded stretch", wG: "Approximate position", ancient: "Ancient world", modern: "Modern map", units: {}
+  appBig: "This road is too large to pass on. Open the full screen view and load the file there.", wiped: "The map is clear. Draw or load a road.", seek: "Find an ancient place", noHit: "No place with this name.", rMain: "Main road", rMinor: "Secondary road", rSure: "certain course", rConj: "conjectured course", rHyp: "hypothetical course", walls: "Walls of Rome", wA: "Aurelian Walls, AD 270\u2013275", wH: "Servian Walls, 4th century BC, hypothetical course", wT: "Servian Walls, surviving or recorded stretch", wG: "Approximate position", ancient: "Ancient world", modern: "Modern map", units: {}
 },
 it: {
   off: "Numero all’inizio della strada", offN: "Per esempio 1, se la tua strada comincia al primo miliario.", per: "Periodo dei luoghi", from: "Dal", to: "al", perN: "Segue l’unità scelta. Gli anni a.C. hanno il segno meno.", undated: "Anche i luoghi senza data", thTime: "Attestato",
@@ -936,7 +939,7 @@ it: {
   noLine: "Non ho trovato linee. Il file deve contenere una strada disegnata come linea o traccia.", one: "{f}: 1 strada caricata.", many: "{f}: {n} strade caricate, ognuna contata dal proprio inizio.",
   big: "Il file supera i 30 MB. Semplifica la linea e riprova.", invalid: "Non è un file GeoJSON, GPX o KML valido.",
   click: "Clicca sulla mappa lungo la strada, partendo dalla città da cui conti. Per finire fai doppio clic.", done: "Strada terminata. Puoi esportare i punti.", two: "Servono almeno due punti: è tornata la strada di prima.",
-  ex: "Esempio: la via Appia da Porta Appia, presso il primo miliario, a Terracina.", saved: "Salvato. Se ti è stato utile, puoi ", savedLink: "sostenere questo strumento", savedEnd: ".", start: "Inizio", open: "Apri lo strumento a tutto schermo", give2: "Sostieni questo strumento", close: "Torna alla pagina", tSet: "Impostazioni", tRes: "Risultati", cred: "Fonti, licenze e come citare", appBig: "Questa strada è troppo grande da trasferire. Apri la vista a tutto schermo e carica lì il file.", snap: "Aggancia il disegno a luoghi e strade", seek: "Cerca un luogo antico", noHit: "Nessun luogo con questo nome.", rMain: "Strada principale", rMinor: "Strada secondaria", rSure: "tracciato certo", rConj: "tracciato congetturale", rHyp: "tracciato ipotetico", walls: "Mura di Roma", wA: "Mura Aureliane, 270\u2013275 d.C.", wH: "Mura Serviane, IV secolo a.C., tracciato ipotetico", wT: "Mura Serviane, tratto conservato o documentato", wG: "Posizione approssimata", wallP: "Ingrandisci Roma per vedere le sue mura, dai dati pubblici del SITAR. Le Mura Aureliane sono in bruno scuro. Le Mura Serviane sono in ocra: la linea chiara è un tracciato ipotetico, i tratti più scuri sono resti rilevati o documentati in vecchi scavi. La posizione delle porte serviane è approssimata. Passa sopra un muro per leggere il numero della scheda.", ancient: "Mondo antico", modern: "Mappa moderna",
+  ex: "Esempio: la via Appia da Porta Appia, presso il primo miliario, a Terracina.", saved: "Salvato. Se ti è stato utile, puoi ", savedLink: "sostenere questo strumento", savedEnd: ".", start: "Inizio", open: "Apri lo strumento a tutto schermo", give2: "Sostieni questo strumento", close: "Torna alla pagina", tSet: "Impostazioni", tRes: "Risultati", cred: "Fonti, licenze e come citare", appBig: "Questa strada è troppo grande da trasferire. Apri la vista a tutto schermo e carica lì il file.", wipe: "Pulisci la mappa", wiped: "Mappa pulita. Disegna o carica una strada.", snap: "Aggancia il disegno a luoghi e strade", seek: "Cerca un luogo antico", noHit: "Nessun luogo con questo nome.", rMain: "Strada principale", rMinor: "Strada secondaria", rSure: "tracciato certo", rConj: "tracciato congetturale", rHyp: "tracciato ipotetico", walls: "Mura di Roma", wA: "Mura Aureliane, 270\u2013275 d.C.", wH: "Mura Serviane, IV secolo a.C., tracciato ipotetico", wT: "Mura Serviane, tratto conservato o documentato", wG: "Posizione approssimata", wallP: "Ingrandisci Roma per vedere le sue mura, dai dati pubblici del SITAR. Le Mura Aureliane sono in bruno scuro. Le Mura Serviane sono in ocra: la linea chiara è un tracciato ipotetico, i tratti più scuri sono resti rilevati o documentati in vecchi scavi. La posizione delle porte serviane è approssimata. Passa sopra un muro per leggere il numero della scheda.", ancient: "Mondo antico", modern: "Mappa moderna",
   units: {
     mile: ["Miglio romano", "Miglia romane", "Mille passus, mille passi doppi. Il valore è stato verificato sui miliari della via Valeria."],
     leuga: ["Lega gallica", "Leghe galliche", "Leuga, un miglio romano e mezzo, circa 2,2 km. È scritta sui miliari della Gallia e della Germania."],
@@ -970,7 +973,7 @@ ja: {
   noLine: "線が見つかりません。道が線またはトラックとして含まれているファイルが必要です。", one: "{f}：1本の道を読み込みました。", many: "{f}：{n}本の道を読み込みました。それぞれの始点から数えます。",
   big: "ファイルが30MBを超えています。線を簡略化してからもう一度お試しください。", invalid: "有効なGeoJSON、GPX、KMLファイルではありません。",
   click: "起点となる都市から始めて、道に沿って地図をクリックしてください。ダブルクリックで終了します。", done: "道ができました。点を書き出せます。", two: "道には2点以上必要なため、前の道に戻しました。",
-  ex: "例：最初のマイルストーンに近いアッピア門からテッラチーナまでのアッピア街道。", saved: "保存しました。お役に立ちましたら、", savedLink: "このツールをご支援ください", savedEnd: "。", start: "始点", open: "全画面で開く", give2: "このツールを支援する", close: "ページに戻る", tSet: "設定", tRes: "結果", cred: "出典・ライセンス・引用方法", appBig: "この道のデータは大きすぎて引き継げません。全画面表示を開き、そこでファイルを読み込んでください。", snap: "描画を場所と道にスナップする", seek: "古代の地名を検索", noHit: "該当する場所がありません。", rMain: "主要道", rMinor: "二次的な道", rSure: "位置は確実", rConj: "位置は推定", rHyp: "位置は仮説", walls: "ローマの城壁", wA: "アウレリアヌス城壁（270〜275年）", wH: "セルウィウス城壁（紀元前4世紀）、推定ルート", wT: "セルウィウス城壁、現存または記録された部分", wG: "おおよその位置", wallP: "ローマを拡大すると、SITARの公開データによる城壁が表示されます。濃い茶色がアウレリアヌス城壁、黄土色がセルウィウス城壁です。薄い線は推定ルート、濃い部分は測量または過去の発掘で記録された遺構です。セルウィウス城壁の門の位置はおおよそのものです。城壁にカーソルを合わせると記録番号が表示されます。", ancient: "古代世界", modern: "現代の地図",
+  ex: "例：最初のマイルストーンに近いアッピア門からテッラチーナまでのアッピア街道。", saved: "保存しました。お役に立ちましたら、", savedLink: "このツールをご支援ください", savedEnd: "。", start: "始点", open: "全画面で開く", give2: "このツールを支援する", close: "ページに戻る", tSet: "設定", tRes: "結果", cred: "出典・ライセンス・引用方法", appBig: "この道のデータは大きすぎて引き継げません。全画面表示を開き、そこでファイルを読み込んでください。", wipe: "地図を消去", wiped: "地図を消去しました。道を描くか、読み込んでください。", snap: "描画を場所と道にスナップする", seek: "古代の地名を検索", noHit: "該当する場所がありません。", rMain: "主要道", rMinor: "二次的な道", rSure: "位置は確実", rConj: "位置は推定", rHyp: "位置は仮説", walls: "ローマの城壁", wA: "アウレリアヌス城壁（270〜275年）", wH: "セルウィウス城壁（紀元前4世紀）、推定ルート", wT: "セルウィウス城壁、現存または記録された部分", wG: "おおよその位置", wallP: "ローマを拡大すると、SITARの公開データによる城壁が表示されます。濃い茶色がアウレリアヌス城壁、黄土色がセルウィウス城壁です。薄い線は推定ルート、濃い部分は測量または過去の発掘で記録された遺構です。セルウィウス城壁の門の位置はおおよそのものです。城壁にカーソルを合わせると記録番号が表示されます。", ancient: "古代世界", modern: "現代の地図",
   units: {
     mile: ["ローマ・マイル", "ローマ・マイル", "ミッレ・パッスス（1,000複歩）。ウァレリア街道のマイルストーンで確認された値です。"],
     leuga: ["ガリア・リーグ", "ガリア・リーグ", "レウガ。1.5ローマ・マイル、約2.2 km。ガリアとゲルマニアのマイルストーンに刻まれています。"],
@@ -1255,7 +1258,7 @@ function render(fit) { drawWalls();
   $("oKm").textContent = (total / 1000).toFixed(1); shown = { every: every, big: big, total: total };
   nearRender();
   var key = [$("from").value, $("to").value, $("undated").checked].join(); if (key !== timeKey) { timeKey = key; if (map.hasLayer(ancient)) ancient.draw(); }
-  ["xGeo", "xGpx", "xCsv", "xMap"].forEach(function (i) { $(i).disabled = !count; }); $("find").disabled = !list.length || drawing;
+  ["xGeo", "xGpx", "xCsv", "xMap"].forEach(function (i) { $(i).disabled = !count; }); $("find").disabled = !list.length || drawing; $("wipe").disabled = !roads.length && !drawing;
 }
 
 /* reading files */
@@ -1345,6 +1348,15 @@ map.on("click", function (e) {
   var p = e.latlng.wrap(), s = snap(e.latlng); unhook(); drawn.push(s ? [s.lon, s.lat] : [p.lng, p.lat]); render();
 });
 $("sample").addEventListener("click", function () { stopDraw(); sample(); findPlaces(); });
+function wipe() { stopDraw(); roads = []; drawn = []; offsetM = 0; showOffset(); unpin(); $("seek").value = ""; $("reverse").checked = false; render(); }
+$("wipe").addEventListener("click", function () { wipe(); say(T("wiped")); });
+/* arrows move the map, also when it has not been clicked; not while typing or scrolling a list */
+document.addEventListener("keydown", function (e) {
+  var d = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }[e.key], t = e.target;
+  if (!d || e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented || document.activeElement === map.getContainer()) return;
+  if (t.closest("select,textarea,.scroll,input:not([type=checkbox])") || !APP && !map.getContainer().matches(":hover")) return;
+  e.preventDefault(); map.panBy([d[0] * (e.shiftKey ? 240 : 90), d[1] * (e.shiftKey ? 240 : 90)]);
+});
 function sample() { roads = [{ name: "Via Appia, Rome to Terracina", pts: APPIA }]; offsetM = 1480; showOffset(); render(true); say(T("ex")); }
 
 UNITS.forEach(function (u) { var o = document.createElement("option"); o.value = u[0]; $("unit").appendChild(o); });
@@ -1357,10 +1369,19 @@ $("undated").addEventListener("change", function () { render(); });
 $("reverse").addEventListener("change", function () { render(); findPlaces(); });
 
 /* exporting */
+/* after an export, a small note about gifts; once closed it stays away until the page is opened again */
+var quiet = false, thankT;
+function thanks() {
+  if (quiet) return; var b = $("thanks"), l = document.createElement("a"), g = document.querySelector('[data-gift=""]').href;
+  l.textContent = T("savedLink"); l.href = g || "./#support"; l.target = "_blank"; l.rel = "noopener";
+  $("thanksT").replaceChildren(T("saved"), l, T("savedEnd")); b.hidden = false; clearTimeout(thankT); thankT = setTimeout(function () { b.hidden = true; }, 15000);
+}
+$("thanksX").addEventListener("click", function () { quiet = true; $("thanks").hidden = true; });
+["mouseenter", "focusin"].forEach(function (k) { $("thanks").addEventListener(k, function () { clearTimeout(thankT); }); });
 function save(name, type, text) {
   var a = document.createElement("a"), u = URL.createObjectURL(new Blob([text], { type: type }));
   a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 2000);
-  say(T("saved")); var s = document.createElement("a"); s.href = APP ? "./#support" : "#support"; if (APP) s.target = "_blank"; s.textContent = T("savedLink"); $("msg").appendChild(s); $("msg").appendChild(document.createTextNode(T("savedEnd")));
+  say(""); thanks();
 }
 function esc(s) { return String(s).replace(/[<>&"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
 function each(fn) { var o = []; results.forEach(function (r) { r.stones.forEach(function (s) { o.push(fn(r, s)); }); }); return o; }
@@ -1713,7 +1734,7 @@ function restore() {
   var s; try { s = localStorage.getItem("view"); if (s) { sessionStorage.setItem("view", s); localStorage.removeItem("view"); } else s = sessionStorage.getItem("view"); s = s && JSON.parse(s); } catch (e) { s = null; }
   if (!s || !s.v || !UNITS.some(function (u) { return u[0] === s.v[0]; })) return;
   ["unit", "mile", "from", "to", "buf"].forEach(function (k, i) { $(k).value = s.v[i]; }); ["undated", "reverse", "sure", "snap"].forEach(function (k, i) { if (i in s.c) $(k).checked = !!s.c[i]; });
-  if (s.roads && s.roads.length) roads = s.roads; offsetM = Number(s.off) || 0; showOffset(); render(true);
+  if (s.roads) roads = s.roads; offsetM = Number(s.off) || 0; showOffset(); render(true);
 }
 if (APP) restore();
 setLang(LANG[want] ? want : "en");
