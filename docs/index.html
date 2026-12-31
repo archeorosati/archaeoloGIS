@@ -685,7 +685,8 @@ a{color:var(--fire)}
 .tool{display:grid;grid-template-columns:320px minmax(0,1fr);border:1px solid var(--line);background:var(--stone)}
 .panel{padding:22px;display:flex;flex-direction:column;gap:18px}
 #map{min-height:560px;background:#cfd0cb;z-index:0}
-.leaflet-tile{filter:sepia(.75) saturate(.6) hue-rotate(-8deg)}
+.leaflet-tile{filter:sepia(.75) saturate(.6) hue-rotate(-8deg)}.pale{opacity:.5!important}.pale .leaflet-tile{filter:grayscale(1) contrast(.9)}#map{background:#fbf8f3}
+.leaflet-top.leaflet-left{z-index:1001}.leaflet-left .finder{z-index:900}.finder{width:min(270px,calc(100vw - 215px));position:relative}.finder input{width:100%;height:40px;padding:6px 12px;font:15px "Gill Sans",Calibri,"Trebuchet MS",sans-serif;border:2px solid rgba(0,0,0,.2);background:var(--paper);color:var(--ink)}.finder ul{position:absolute;left:0;top:42px;width:max(100%,270px);margin:0;padding:0;list-style:none;background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 14px rgba(46,29,18,.18);max-height:340px;overflow:auto}.finder li{margin:0;padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--line)}.finder li b{display:block;font:700 15px "Palatino Linotype",Palatino,Georgia,serif;color:#7a1f0c}.finder li small{font-size:12.5px;color:var(--soft)}.finder li:hover,.finder li[aria-selected=true]{background:#ecd9b8}.finder li.note{cursor:default;background:none}
 select{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--soft);background:#fff;color:var(--ink)}
 table{border-collapse:collapse;margin-bottom:16px}th,td{padding:7px 32px 7px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,th:last-child,td:last-child{text-align:left}td:last-child{padding-right:0}h3{font-size:1.1rem;margin:28px 0 8px}.wide{max-width:42em}.ask{align-items:center;gap:12px 24px;margin:18px 0 0}.ask input[type=number]{margin-left:6px}#nearMsg{min-height:1.6em;margin:14px 0}.scroll{max-height:430px;overflow:auto;border:1px solid var(--line);background:rgba(251,248,243,.9)}.scroll table{margin:0;width:100%}.scroll thead th{position:sticky;top:0;background:var(--stone)}.scroll th,.scroll td{padding:8px 16px;text-align:left}.scroll td.num{text-align:right}.scroll tr.vague{color:#7d6f62}.scroll tbody tr.on{background:#ecd9b8;color:var(--ink);box-shadow:inset 4px 0 0 #6b2545}
 fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:4px}fieldset input[type=number]{width:92px}.stone i{font:400 11px "Gill Sans",Calibri,"Trebuchet MS",sans-serif;color:#5a4636}.stone b{font-weight:700}.old{font:700 15px "Palatino Linotype",Palatino,AncientNumbers,Georgia,serif;margin-left:10px;white-space:nowrap}
@@ -911,7 +912,7 @@ en: {
   big: "This file is larger than 30 MB. Simplify the line and try again.", invalid: "This is not a valid GeoJSON, GPX or KML file.",
   click: "Click the map along the road, starting from the city you count from. Double-click to finish.", done: "Road finished. You can export the points.", two: "A road needs at least two points, so the previous one is back.",
   ex: "Example: the Via Appia from the Porta Appia, near the first milestone, to Terracina.", saved: "Saved. If it was useful, you can ", savedLink: "support this tool", savedEnd: ".", start: "Start",
-  appBig: "This road is too large to pass on. Open the full screen view and load the file there.", rMain: "Main road", rMinor: "Secondary road", rSure: "certain course", rConj: "conjectured course", rHyp: "hypothetical course", walls: "Walls of Rome", wA: "Aurelian Walls, AD 270\u2013275", wH: "Servian Walls, 4th century BC, hypothetical course", wT: "Servian Walls, surviving or recorded stretch", wG: "Approximate position", ancient: "Ancient world", modern: "Modern map", units: {}
+  appBig: "This road is too large to pass on. Open the full screen view and load the file there.", seek: "Find an ancient place", noHit: "No place with this name.", rMain: "Main road", rMinor: "Secondary road", rSure: "certain course", rConj: "conjectured course", rHyp: "hypothetical course", walls: "Walls of Rome", wA: "Aurelian Walls, AD 270\u2013275", wH: "Servian Walls, 4th century BC, hypothetical course", wT: "Servian Walls, surviving or recorded stretch", wG: "Approximate position", ancient: "Ancient world", modern: "Modern map", units: {}
 },
 it: {
   off: "Numero all’inizio della strada", offN: "Per esempio 1, se la tua strada comincia al primo miliario.", per: "Periodo dei luoghi", from: "Dal", to: "al", perN: "Segue l’unità scelta. Gli anni a.C. hanno il segno meno.", undated: "Anche i luoghi senza data", thTime: "Attestato",
@@ -934,7 +935,7 @@ it: {
   noLine: "Non ho trovato linee. Il file deve contenere una strada disegnata come linea o traccia.", one: "{f}: 1 strada caricata.", many: "{f}: {n} strade caricate, ognuna contata dal proprio inizio.",
   big: "Il file supera i 30 MB. Semplifica la linea e riprova.", invalid: "Non è un file GeoJSON, GPX o KML valido.",
   click: "Clicca sulla mappa lungo la strada, partendo dalla città da cui conti. Per finire fai doppio clic.", done: "Strada terminata. Puoi esportare i punti.", two: "Servono almeno due punti: è tornata la strada di prima.",
-  ex: "Esempio: la via Appia da Porta Appia, presso il primo miliario, a Terracina.", saved: "Salvato. Se ti è stato utile, puoi ", savedLink: "sostenere questo strumento", savedEnd: ".", start: "Inizio", open: "Apri lo strumento a tutto schermo", give2: "Sostieni questo strumento", close: "Torna alla pagina", tSet: "Impostazioni", tRes: "Risultati", cred: "Fonti, licenze e come citare", appBig: "Questa strada è troppo grande da trasferire. Apri la vista a tutto schermo e carica lì il file.", rMain: "Strada principale", rMinor: "Strada secondaria", rSure: "tracciato certo", rConj: "tracciato congetturale", rHyp: "tracciato ipotetico", walls: "Mura di Roma", wA: "Mura Aureliane, 270\u2013275 d.C.", wH: "Mura Serviane, IV secolo a.C., tracciato ipotetico", wT: "Mura Serviane, tratto conservato o documentato", wG: "Posizione approssimata", wallP: "Ingrandisci Roma per vedere le sue mura, dai dati pubblici del SITAR. Le Mura Aureliane sono in bruno scuro. Le Mura Serviane sono in ocra: la linea chiara è un tracciato ipotetico, i tratti più scuri sono resti rilevati o documentati in vecchi scavi. La posizione delle porte serviane è approssimata. Passa sopra un muro per leggere il numero della scheda.", ancient: "Mondo antico", modern: "Mappa moderna",
+  ex: "Esempio: la via Appia da Porta Appia, presso il primo miliario, a Terracina.", saved: "Salvato. Se ti è stato utile, puoi ", savedLink: "sostenere questo strumento", savedEnd: ".", start: "Inizio", open: "Apri lo strumento a tutto schermo", give2: "Sostieni questo strumento", close: "Torna alla pagina", tSet: "Impostazioni", tRes: "Risultati", cred: "Fonti, licenze e come citare", appBig: "Questa strada è troppo grande da trasferire. Apri la vista a tutto schermo e carica lì il file.", seek: "Cerca un luogo antico", noHit: "Nessun luogo con questo nome.", rMain: "Strada principale", rMinor: "Strada secondaria", rSure: "tracciato certo", rConj: "tracciato congetturale", rHyp: "tracciato ipotetico", walls: "Mura di Roma", wA: "Mura Aureliane, 270\u2013275 d.C.", wH: "Mura Serviane, IV secolo a.C., tracciato ipotetico", wT: "Mura Serviane, tratto conservato o documentato", wG: "Posizione approssimata", wallP: "Ingrandisci Roma per vedere le sue mura, dai dati pubblici del SITAR. Le Mura Aureliane sono in bruno scuro. Le Mura Serviane sono in ocra: la linea chiara è un tracciato ipotetico, i tratti più scuri sono resti rilevati o documentati in vecchi scavi. La posizione delle porte serviane è approssimata. Passa sopra un muro per leggere il numero della scheda.", ancient: "Mondo antico", modern: "Mappa moderna",
   units: {
     mile: ["Miglio romano", "Miglia romane", "Mille passus, mille passi doppi. Il valore è stato verificato sui miliari della via Valeria."],
     leuga: ["Lega gallica", "Leghe galliche", "Leuga, un miglio romano e mezzo, circa 2,2 km. È scritta sui miliari della Gallia e della Germania."],
@@ -968,7 +969,7 @@ ja: {
   noLine: "線が見つかりません。道が線またはトラックとして含まれているファイルが必要です。", one: "{f}：1本の道を読み込みました。", many: "{f}：{n}本の道を読み込みました。それぞれの始点から数えます。",
   big: "ファイルが30MBを超えています。線を簡略化してからもう一度お試しください。", invalid: "有効なGeoJSON、GPX、KMLファイルではありません。",
   click: "起点となる都市から始めて、道に沿って地図をクリックしてください。ダブルクリックで終了します。", done: "道ができました。点を書き出せます。", two: "道には2点以上必要なため、前の道に戻しました。",
-  ex: "例：最初のマイルストーンに近いアッピア門からテッラチーナまでのアッピア街道。", saved: "保存しました。お役に立ちましたら、", savedLink: "このツールをご支援ください", savedEnd: "。", start: "始点", open: "全画面で開く", give2: "このツールを支援する", close: "ページに戻る", tSet: "設定", tRes: "結果", cred: "出典・ライセンス・引用方法", appBig: "この道のデータは大きすぎて引き継げません。全画面表示を開き、そこでファイルを読み込んでください。", rMain: "主要道", rMinor: "二次的な道", rSure: "位置は確実", rConj: "位置は推定", rHyp: "位置は仮説", walls: "ローマの城壁", wA: "アウレリアヌス城壁（270〜275年）", wH: "セルウィウス城壁（紀元前4世紀）、推定ルート", wT: "セルウィウス城壁、現存または記録された部分", wG: "おおよその位置", wallP: "ローマを拡大すると、SITARの公開データによる城壁が表示されます。濃い茶色がアウレリアヌス城壁、黄土色がセルウィウス城壁です。薄い線は推定ルート、濃い部分は測量または過去の発掘で記録された遺構です。セルウィウス城壁の門の位置はおおよそのものです。城壁にカーソルを合わせると記録番号が表示されます。", ancient: "古代世界", modern: "現代の地図",
+  ex: "例：最初のマイルストーンに近いアッピア門からテッラチーナまでのアッピア街道。", saved: "保存しました。お役に立ちましたら、", savedLink: "このツールをご支援ください", savedEnd: "。", start: "始点", open: "全画面で開く", give2: "このツールを支援する", close: "ページに戻る", tSet: "設定", tRes: "結果", cred: "出典・ライセンス・引用方法", appBig: "この道のデータは大きすぎて引き継げません。全画面表示を開き、そこでファイルを読み込んでください。", seek: "古代の地名を検索", noHit: "該当する場所がありません。", rMain: "主要道", rMinor: "二次的な道", rSure: "位置は確実", rConj: "位置は推定", rHyp: "位置は仮説", walls: "ローマの城壁", wA: "アウレリアヌス城壁（270〜275年）", wH: "セルウィウス城壁（紀元前4世紀）、推定ルート", wT: "セルウィウス城壁、現存または記録された部分", wG: "おおよその位置", wallP: "ローマを拡大すると、SITARの公開データによる城壁が表示されます。濃い茶色がアウレリアヌス城壁、黄土色がセルウィウス城壁です。薄い線は推定ルート、濃い部分は測量または過去の発掘で記録された遺構です。セルウィウス城壁の門の位置はおおよそのものです。城壁にカーソルを合わせると記録番号が表示されます。", ancient: "古代世界", modern: "現代の地図",
   units: {
     mile: ["ローマ・マイル", "ローマ・マイル", "ミッレ・パッスス（1,000複歩）。ウァレリア街道のマイルストーンで確認された値です。"],
     leuga: ["ガリア・リーグ", "ガリア・リーグ", "レウガ。1.5ローマ・マイル、約2.2 km。ガリアとゲルマニアのマイルストーンに刻まれています。"],
@@ -1078,7 +1079,7 @@ function fetchSquare(k) {
 }
 BASE.places.forEach(function (p) { p.pt = L.CRS.EPSG3857.latLngToPoint(L.latLng(p[2], p[1]), 0); });
 /* close to the ground the ancient map is too coarse: OpenStreetMap lies under it */
-var NEAR = 11, osm = function () { return L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, crossOrigin: "anonymous", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }); }, modern = osm(), under = osm();
+var NEAR = 11, osm = function (c) { return L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, className: c || "", crossOrigin: "anonymous", attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }); }, modern = osm(), under = osm("pale");
 var Ancient = L.Layer.extend({
   options: { attribution: 'Roads: <a href="https://itiner-e.org/">Itiner-e</a>, CC BY. Places: <a href="https://imperium.ahlfeldt.se/">DARE</a> and <a href="https://www.trismegistos.org/geo/">Trismegistos</a>, CC BY-SA, <a href="https://pleiades.stoa.org">Pleiades</a>, CC BY. Coast: Natural Earth' },
   onAdd: function (m) {
@@ -1129,20 +1130,20 @@ var Ancient = L.Layer.extend({
     BASE.places.forEach(function (p) {
       if (p[3] === 2 && z < 8 || p[3] === 3 && z < 9 || !inTime(p[4], p[5])) return;
       var x = p.pt.x * k - o.x, y = p.pt.y * k - o.y; if (x < 0 || y < 0 || x > W || y > H) return;
-      var big = p[3] === 1, f = big ? 13 : 11.5;
-      g.font = (p[3] === 3 ? "italic " : "") + f + 'px "Palatino Linotype",Palatino,Georgia,serif';
+      var big = p[3] === 1, f = (big ? 13 : 11.5) + (near ? 1.5 : 0);
+      g.font = (p[3] === 3 ? "italic " : "") + (near ? "700 " : "") + f + 'px "Palatino Linotype",Palatino,Georgia,serif';
       var w = g.measureText(p[0]).width, d = big ? 2.6 : 1.8;
       if (hit(x - 5, y - 8, x + 7 + w, y + 6)) { if (z > 7) { g.globalAlpha = .5; g.fillStyle = "#6a5140"; g.fillRect(x - 1, y - 1, 2, 2); g.globalAlpha = 1; } return; }
       g.fillStyle = "#5b4330"; g.beginPath(); g.arc(x, y, d, 0, 7); g.fill();
-      g.strokeStyle = "rgba(244,235,220,.9)"; g.lineWidth = 3; g.strokeText(p[0], x + 6, y + 4); g.fillStyle = big ? "#4a3323" : "#7a6049"; g.fillText(p[0], x + 6, y + 4);
+      g.strokeStyle = near ? "rgba(255,253,249,.95)" : "rgba(244,235,220,.9)"; g.lineWidth = near ? 4 : 3; g.strokeText(p[0], x + 6, y + 4); g.fillStyle = near ? "#7a1f0c" : big ? "#4a3323" : "#7a6049"; g.fillText(p[0], x + 6, y + 4);
     });
     if (z < 11) return; if (!window.PLACES) { loadPlaces().catch(function () {}); return; }
     extras().forEach(function (p) {
       if (p[4] && z < 13 || !inTime(p[2], p[3])) return;
       var x = p[1].x * k - o.x, y = p[1].y * k - o.y; if (x < 0 || y < 0 || x > W || y > H) return;
-      g.font = '11.5px "Palatino Linotype",Palatino,Georgia,serif'; var w = g.measureText(p[0]).width, full = !hit(x - 5, y - 8, x + 7 + w, y + 6);
-      g.fillStyle = p[5] === "T" ? "#8b3a1c" : "#6b2545"; g.globalAlpha = full ? 1 : .55; g.beginPath(); g.arc(x, y, full ? 2.2 : 1.6, 0, 7); g.fill(); g.globalAlpha = 1; if (!full) return;
-      g.strokeStyle = "rgba(251,248,243,.9)"; g.lineWidth = 3; g.strokeText(p[0], x + 6, y + 4); g.fillStyle = "#6a4a3a"; g.fillText(p[0], x + 6, y + 4);
+      g.font = '700 13px "Palatino Linotype",Palatino,Georgia,serif'; var w = g.measureText(p[0]).width, full = !hit(x - 5, y - 8, x + 7 + w, y + 6);
+      g.fillStyle = p[5] === "T" ? "#8b3a1c" : "#6b2545"; g.globalAlpha = full ? 1 : .55; g.beginPath(); g.arc(x, y, full ? 3 : 2, 0, 7); g.fill(); g.globalAlpha = 1; if (!full) return;
+      g.strokeStyle = "rgba(255,253,249,.95)"; g.lineWidth = 4; g.strokeText(p[0], x + 6, y + 4); g.fillStyle = "#7a1f0c"; g.fillText(p[0], x + 6, y + 4);
     });
   }
 });
@@ -1387,6 +1388,61 @@ function extras() {
   ["P", "T"].forEach(function (k) { PLACES.M[k].forEach(function (q) { var r = PLACES[k][q < 0 ? -q - 1 : q]; EXTRA.push([r[1], L.CRS.EPSG3857.latLngToPoint(L.latLng(r[3], r[2]), 0), r[5], r[6], q < 0, k, r[0]]); }); });
   return EXTRA;
 }
+/* looking for a place by its ancient or modern name */
+var INDEX = null, pin = null, hits = [], pick = -1;
+function plain(s) { return s.normalize("NFD").toLowerCase().replace(/[^a-z0-9 ()\-]/g, "").replace(/ph/g, "f").replace(/th/g, "t").replace(/ch|k/g, "c").replace(/ae|oe/g, "e").replace(/[yj]/g, "i").replace(/ou/g, "u"); }
+function index() {
+  if (INDEX) return INDEX; INDEX = []; var top = {}; BASE.places.forEach(function (p) { top[plain(p[0])] = Math.min(top[plain(p[0])] || 9, p[3]); });
+  ["D", "P", "T"].forEach(function (k) { PLACES[k].forEach(function (r) { var t = plain(r[1]), n = t.replace(/ *\(.*$/, ""); INDEX.push({ t: t, n: n, r: r, k: k, w: k === "D" && top[n] || 5 }); }); });
+  return INDEX;
+}
+/* names in common use that differ from the ancient ones */
+var ALIAS = { cartagine: "cartago", cartage: "cartago", alessandria: "alexandria", tebe: "tebai", tebes: "tebai", atens: "atene", gerusalemme: "ierusalem", ierusalem: "hierosolima", costantinopoli: "bizantium", constantinople: "bizantium", istanbul: "bizantium", bisanzio: "bizantium", rome: "roma", naples: "napoli", menfi: "memfis", eliopoli: "heliopolis", tiro: "tirus", sidone: "sidon", mileto: "miletos", pergamo: "pergamon", damasco: "damascus", marsiglia: "massalia", marseille: "massalia", londra: "londinium", london: "londinium", parigi: "lutetia", paris: "lutetia", lione: "lugdunum", lion: "lugdunum", milan: "milano", florence: "firenze", venice: "venezia", turin: "torino" };
+function lookup(q) {
+  q = plain(q).trim(); if (q.length < 2) return [];
+  var go = function (q) {
+    var o = []; index().forEach(function (p) { var i = p.t.indexOf(q); if (i < 0) return; var s = p.n === q ? 0 : p.t.indexOf("(" + q + ")") > 0 ? .5 : i === 0 ? 1 : /[ (\-]/.test(p.t[i - 1]) ? 2 : 4; if (s === 4 && q.length < 4) return; o.push([s * 10 + p.w + p.n.length / 100 + (p.r[4] > 1000 ? 2 : 0), p]); });
+    o.sort(function (a, b) { return a[0] - b[0]; }); var keep = [];
+    for (var i = 0; i < o.length && keep.length < 8; i++) { var p = o[i][1]; if (!keep.some(function (x) { return Math.abs(x.r[2] - p.r[2]) < .06 && Math.abs(x.r[3] - p.r[3]) < .05 && x.n.slice(0, 4) === p.n.slice(0, 4); })) keep.push(p); }
+    return keep;
+  };
+  var o = go(q); if (ALIAS[q]) { var more = go(ALIAS[q]).slice(0, 4); o = more.concat(o.filter(function (p) { return more.indexOf(p) < 0; })).slice(0, 8); }
+  return o.length || q.length < 5 ? o : go(q.slice(0, -1));
+}
+var finder = L.control({ position: "topleft" });
+finder.onAdd = function () {
+  var d = L.DomUtil.create("div", "finder"); d.innerHTML = '<input type="search" id="seek" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list"><ul id="hits" role="listbox" hidden></ul>';
+  L.DomEvent.disableClickPropagation(d); L.DomEvent.disableScrollPropagation(d); L.DomEvent.on(d, "keydown mousemove", L.DomEvent.stopPropagation); return d;
+};
+finder.addTo(map); (function () { var c = finder.getContainer(); c.parentNode.insertBefore(c, c.parentNode.firstChild); })();
+function unpin() { if (pin) { pin.remove(); pin = null; } }
+function goTo(p) {
+  var r = p.r; unpin(); $("seek").value = r[1]; showHits([]); map.setView([r[3], r[2]], Math.max(12, Math.min(map.getZoom(), 14)));
+  var t = document.createElement("span"); t.textContent = r[1] + (r[5] === undefined ? "" : ", " + years(r[5]) + " \u2013 " + years(r[6])) + " (" + SRC[p.k][0] + " " + r[0] + ")";
+  pin = L.circleMarker([r[3], r[2]], { radius: 11, color: "#fff", weight: 3, fillColor: "#7a1f0c", fillOpacity: 1, interactive: false }).addTo(map).bindTooltip(t, { permanent: true, direction: "top", offset: [0, -12] });
+}
+function showHits(list, note) {
+  hits = list; pick = -1; var u = $("hits"); u.hidden = !list.length && !note; $("seek").setAttribute("aria-expanded", String(!u.hidden)); $("seek").removeAttribute("aria-activedescendant");
+  u.replaceChildren.apply(u, list.map(function (p, i) {
+    var l = document.createElement("li"), b = document.createElement("b"), s = document.createElement("small"), r = p.r; l.id = "hit" + i; l.setAttribute("role", "option"); b.textContent = r[1];
+    s.textContent = SRC[p.k][0] + (r[5] === undefined ? "" : ", " + years(r[5]) + " \u2013 " + years(r[6])) + " \u00b7 " + Math.abs(r[3]).toLocaleString(lang, { maximumFractionDigits: 1 }) + "\u00b0 " + (r[3] < 0 ? "S" : "N") + ", " + Math.abs(r[2]).toLocaleString(lang, { maximumFractionDigits: 1 }) + "\u00b0 " + (r[2] < 0 ? "W" : "E");
+    l.appendChild(b); l.appendChild(s); l.addEventListener("mousedown", function (e) { e.preventDefault(); goTo(p); }); return l;
+  }));
+  if (note) { var l = document.createElement("li"); l.className = "note"; l.textContent = note; u.appendChild(l); }
+}
+function seek() {
+  var q = $("seek").value; if (!q) unpin(); if (q.trim().length < 2) { showHits([]); return; }
+  if (!window.PLACES) showHits([], T("nLoad"));
+  loadPlaces().then(function () { if ($("seek").value !== q) return; var o = lookup(q); showHits(o, o.length ? "" : T("noHit")); }, function () { showHits([], T("nFail")); });
+}
+$("seek").addEventListener("focus", function () { loadPlaces().catch(function () {}); });
+$("seek").addEventListener("input", seek); $("seek").addEventListener("blur", function () { showHits([]); });
+$("seek").addEventListener("keydown", function (e) {
+  if (e.key === "Escape") { showHits([]); return; } if (!hits.length) return;
+  if (e.key === "Enter") { e.preventDefault(); goTo(hits[Math.max(0, pick)]); return; }
+  if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return; e.preventDefault();
+  pick = (pick + (e.key === "ArrowDown" ? 1 : -1) + hits.length) % hits.length; Array.prototype.forEach.call($("hits").children, function (l, i) { l.setAttribute("aria-selected", String(i === pick)); }); this.setAttribute("aria-activedescendant", "hit" + pick);
+});
 function loadPlaces() {
   if (window.PLACES) return Promise.resolve();
   if (loading) return loading;
@@ -1518,7 +1574,7 @@ function picture() {
     g.setTransform(r, 0, 0, r, 0, 0); g.fillStyle = "#f4ebdc"; g.fillRect(0, 0, W, H); var box = map.getContainer().getBoundingClientRect();
     map.getContainer().querySelectorAll("img.leaflet-tile-loaded").forEach(function (t) { var b = t.getBoundingClientRect(); g.drawImage(t, b.left - box.left, b.top - box.top, b.width, b.height); });
     var px = g.getImageData(0, 0, W * r, H * r), d = px.data;
-    for (var i = 0; i < d.length; i += 4) { var l = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; d[i] = Math.min(255, l * 1.04 + 6); d[i + 1] = l * .98; d[i + 2] = l * .88; }
+    for (var i = 0; i < d.length; i += 4) { var l = .3 * d[i] + .59 * d[i + 1] + .11 * d[i + 2]; if (close) { d[i] = 250 - (255 - l) * .42; d[i + 1] = 248 - (255 - l) * .42; d[i + 2] = 244 - (255 - l) * .42; } else { d[i] = Math.min(255, l * 1.04 + 6); d[i + 1] = l * .98; d[i + 2] = l * .88; } }
     g.putImageData(px, 0, 0);
   }
   if (!old) { g.save(); g.beginPath(); g.rect(0, 0, W * r, H * r); g.clip(); ancient.paint(g, W, H, o, z, r, true); g.restore(); }
@@ -1586,6 +1642,7 @@ if (/^https:\/\//.test(base)) $("unset").remove();
 document.querySelectorAll("[data-t]").forEach(function (n) { LANG.en[n.getAttribute("data-t")] = n.textContent; });
 LANG.en.title = document.title;
 function setLang(l) {
+  setTimeout(function () { $("seek").placeholder = T("seek"); $("seek").setAttribute("aria-label", T("seek")); }, 0);
   lang = l; document.documentElement.lang = l; document.title = T("title");
   document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = T(n.getAttribute("data-t")); });
   document.querySelectorAll("[data-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l)); });
