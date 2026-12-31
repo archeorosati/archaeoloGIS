@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ancient Milestones: measure any road in Roman miles, stadia and parasangs</title>
+<title>ArchaeoloGIS: measure any road in Roman miles, stadia and parasangs</title>
 <meta name="description" content="Free tool for archaeologists, teachers and walkers. Draw or load a road and see it measured in Roman miles, Greek stadia or Persian parasangs, ready for QGIS or a GPS.">
 <meta name="author" content="Paolo Rosati">
-<meta property="og:title" content="Ancient Milestones">
+<meta property="og:title" content="ArchaeoloGIS">
 <meta property="og:description" content="Draw or load a road and see it measured in Roman miles, Greek stadia or Persian parasangs.">
 <style>/* required styles */
 
@@ -688,7 +688,7 @@ a{color:var(--fire)}
 .leaflet-tile{filter:sepia(.75) saturate(.6) hue-rotate(-8deg)}.pale{opacity:.5!important}.pale .leaflet-tile{filter:grayscale(1) contrast(.9)}#map{background:#fbf8f3}
 .leaflet-top.leaflet-left{z-index:1001}.leaflet-left .finder{z-index:900}.finder{width:min(270px,calc(100vw - 215px));position:relative}.finder input{width:100%;height:40px;padding:6px 12px;font:15px "Gill Sans",Calibri,"Trebuchet MS",sans-serif;border:2px solid rgba(0,0,0,.2);background:var(--paper);color:var(--ink)}.finder ul{position:absolute;left:0;top:42px;width:max(100%,270px);margin:0;padding:0;list-style:none;background:var(--paper);border:1px solid var(--line);box-shadow:0 4px 14px rgba(46,29,18,.18);max-height:340px;overflow:auto}.finder li{margin:0;padding:8px 12px;cursor:pointer;border-bottom:1px solid var(--line)}.finder li b{display:block;font:700 15px "Palatino Linotype",Palatino,Georgia,serif;color:#7a1f0c}.finder li small{font-size:12.5px;color:var(--soft)}.finder li:hover,.finder li[aria-selected=true]{background:#ecd9b8}.finder li.note{cursor:default;background:none}
 select{font:inherit;width:100%;min-height:44px;padding:8px;border:1px solid var(--soft);background:#fff;color:var(--ink)}
-table{border-collapse:collapse;margin-bottom:16px}th,td{padding:7px 32px 7px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,th:last-child,td:last-child{text-align:left}td:last-child{padding-right:0}h3{font-size:1.1rem;margin:28px 0 8px}.wide{max-width:42em}.ask{align-items:center;gap:12px 24px;margin:18px 0 0}.ask input[type=number]{margin-left:6px}#nearMsg{min-height:1.6em;margin:14px 0}.scroll{max-height:430px;overflow:auto;border:1px solid var(--line);background:rgba(251,248,243,.9)}.scroll table{margin:0;width:100%}.scroll thead th{position:sticky;top:0;background:var(--stone)}.scroll th,.scroll td{padding:8px 16px;text-align:left}.scroll td.num{text-align:right}.scroll tr.vague{color:#7d6f62}.scroll tbody tr.on{background:#ecd9b8;color:var(--ink);box-shadow:inset 4px 0 0 #6b2545}
+table{border-collapse:collapse;margin-bottom:16px}th,td{padding:7px 32px 7px 0;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th:first-child,th:last-child,td:last-child{text-align:left}td:last-child{padding-right:0}h3{font-size:1.1rem;margin:28px 0 8px}.wide{max-width:42em}.ask{align-items:center;gap:12px 24px;margin:18px 0 0}.ask input[type=number]{margin-left:6px}#nearMsg{min-height:1.6em;margin:14px 0}.scroll{max-height:430px;overflow:auto;border:1px solid var(--line);background:rgba(251,248,243,.9)}.scroll table{margin:0;width:100%}.scroll thead th{position:sticky;top:0;background:var(--stone)}.scroll th,.scroll td{padding:8px 16px;text-align:left}.scroll td.num{text-align:right}.scroll tr.vague{color:#7d6f62}.scroll #nearT tr{cursor:pointer}.scroll tbody tr.on{background:#ecd9b8;color:var(--ink);box-shadow:inset 4px 0 0 #6b2545}
 fieldset{border:0;padding:0;margin:0}legend{padding:0;margin-bottom:4px}fieldset input[type=number]{width:92px}.stone i{font:400 11px "Gill Sans",Calibri,"Trebuchet MS",sans-serif;color:#5a4636}.stone b{font-weight:700}.old{font:700 15px "Palatino Linotype",Palatino,AncientNumbers,Georgia,serif;margin-left:10px;white-space:nowrap}
 .refs{font-size:.93rem;max-width:52em;color:var(--soft)}
 .drop{outline:3px dashed var(--ochre);outline-offset:4px}tbody th{font-weight:400}thead th{color:var(--soft);font-weight:400}
@@ -749,11 +749,11 @@ footer{padding-top:40px;padding-bottom:48px;font-size:.92rem;color:var(--soft)}
 <body>
 <header class="w">
 <nav class="lang" aria-label="Language"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="it" lang="it">Italiano</button><button type="button" data-lang="ja" lang="ja">日本語</button></nav>
-<h1>Ancient Milestones</h1>
+<h1>ArchaeoloGIS</h1>
 <p data-t="lead">Draw a road, or load your own, and measure it as the ancients did: in Roman miles, Greek stadia, Persian parasangs. Free, no account, nothing to install.</p>
 <a class="btn main" id="open" href="?app" target="_blank" data-t="open">Open the tool full screen</a>
 </header>
-<div id="bar"><b>Ancient Milestones</b><a id="give2" href="./#support" target="_blank" data-t="give2">Support this tool</a><a class="btn" href="./" data-t="close">Back to the page</a></div>
+<div id="bar"><b>ArchaeoloGIS</b><a id="give2" href="./#support" target="_blank" data-t="give2">Support this tool</a><a class="btn" href="./" data-t="close">Back to the page</a></div>
 <div id="tabs"><button type="button" data-tab="set" data-t="tSet">Settings</button><button type="button" data-tab="res" data-t="tRes">Results</button></div>
 <main>
 <div class="w"><div class="tool">
@@ -871,7 +871,7 @@ footer{padding-top:40px;padding-bottom:48px;font-size:.92rem;color:var(--soft)}
 </div>
 <div>
 <h2 data-t="fromH">Where it comes from</h2>
-<p><span data-t="from1">This grew out of the Tabula Peutingeriana script in</span> <a href="https://github.com/archeorosati/archaeoloGIS">ArchaeoloGIS</a><span data-t="from2">, a free QGIS plugin by Paolo Rosati.</span></p>
+<p><span data-t="from1">This platform grew out of the Tabula Peutingeriana script in the QGIS plugin of the same name,</span> <a href="https://github.com/archeorosati/archaeoloGIS">ArchaeoloGIS</a><span data-t="from2">. Both are free and written by Paolo Rosati.</span></p>
 <p><span data-t="cite">To cite the method:</span> P. Rosati, “ArchaeoloGIS” a QGIS plugin for archaeological spatial analysis, <em>Archeologia e Calcolatori</em> 34.1, 2023, 193–200, <a href="https://doi.org/10.19282/ac.34.1.2023.21">doi 10.19282/ac.34.1.2023.21</a>.</p>
 </div>
 </section>
@@ -921,7 +921,7 @@ it: {
   xmap: "Mappa come immagine", nearH: "Luoghi antichi noti lungo la strada", nearP: "Cerca i luoghi registrati in Pleiades, nel Digital Atlas of the Roman Empire e in Trismegistos vicino al tuo tracciato e dice a quale miglio cadono.", nearD: "Entro (metri)", find: "Trova i luoghi", sure: "Solo posizioni precise",
   thName: "Luogo", thDist: "Distanza dalla strada", thPrec: "Precisione dichiarata", nCsv: "Elenco in CSV", nGeo: "Elenco in GeoJSON", nearN: "Un luogo in grigio non ha una precisione dichiarata, o ne ha una più larga della distanza scelta: potrebbe trovarsi altrove. In Trismegistos le date sono quelle dei testi che nominano il luogo. Alcune stazioni stradali sono state collocate sulla carta contando le miglia degli itinerari antichi, quindi da sole non provano il tracciato.",
   nFound: "{n} luoghi entro {m} metri.", nNone: "Nessun luogo registrato entro {m} metri.", nLoad: "Carico i luoghi…", nFail: "Non riesco a caricare l’elenco dei luoghi. Controlla la connessione e riprova.", badBuf: "Scegli una distanza tra 50 e 5.000 metri.", mapFail: "Non riesco a creare l’immagine. Prova con la mappa antica.",
-  title: "Ancient Milestones: misura una strada in miglia romane, stadi e parasanghe",
+  title: "ArchaeoloGIS: misura una strada in miglia romane, stadi e parasanghe",
   lead: "Disegna una strada, o carica la tua, e misurala come gli antichi: in miglia romane, stadi greci, parasanghe persiane. Gratis, senza account, niente da installare.",
   draw: "Disegna una strada", finish: "Termina la strada", undo: "Annulla punto", load: "Carica una strada in GeoJSON", sample: "Esempio: via Appia",
   drop: "Puoi anche trascinare il file sulla mappa. Vanno bene anche GPX e KML.", unit: "Unità antica", len: "Lunghezza in metri", rev: "Conta dall’altro capo",
@@ -931,7 +931,7 @@ it: {
   tabP: "Le unità antiche non erano fisse. Cambiavano secondo il luogo, l’epoca e l’autore, perciò ogni valore viene da uno studio pubblicato. Nel pannello puoi scrivere il tuo.", refs: "Bibliografia",
   useH: "A che cosa serve", use1: "Verificare la validità dei tracciati antichi ritrovati, ricostruiti o ipotizzati.", use2: "Cercare la posizione probabile di un miliario perduto e dei successivi.", use3: "Percorrere una strada romana con le miglia sul GPS.", use4: "Portare su una mappa gli stadi di Strabone o le parasanghe di Senofonte.",
   useP: "I punti sono posizioni calcolate. La loro bontà dipende da come è disegnata la strada. Le pendenze non sono considerate.", mapP: "Le strade antiche vengono da Itiner-e e sono di età romana, circa 300 a.C. – 300 d.C. Le linee spesse sono le strade principali, quelle sottili tratteggiate le secondarie, che spariscono agli ingrandimenti maggiori. Le linee scure hanno un tracciato certo, le chiare congetturale, le punteggiate ipotetico. Solo il 3% circa della rete è certo. Passa sopra una strada per leggerne il nome. Da vicino, sotto compare OpenStreetMap e ai luoghi del DARE si aggiungono quelli di Pleiades (punti viola) e di Trismegistos (punti rossi). I nomi in corsivo sono stazioni stradali. La linea di costa è quella moderna.",
-  fromH: "Da dove viene", from1: "Nasce dallo script Tabula Peutingeriana di", from2: ", un plugin gratuito per QGIS di Paolo Rosati.", cite: "Per citare il metodo:",
+  fromH: "Da dove viene", from1: "Questa piattaforma nasce dallo script Tabula Peutingeriana del plugin per QGIS dallo stesso nome,", from2: ". Sono entrambi gratuiti e scritti da Paolo Rosati.", cite: "Per citare il metodo:",
   badUnit: "L’unità deve misurare tra 50 e 50.000 metri.", notLL: "Le coordinate non sono longitudine e latitudine. Esporta di nuovo il layer in EPSG:4326 (WGS 84).", damaged: "Il file è danneggiato e non si può leggere.",
   noLine: "Non ho trovato linee. Il file deve contenere una strada disegnata come linea o traccia.", one: "{f}: 1 strada caricata.", many: "{f}: {n} strade caricate, ognuna contata dal proprio inizio.",
   big: "Il file supera i 30 MB. Semplifica la linea e riprova.", invalid: "Non è un file GeoJSON, GPX o KML valido.",
@@ -955,7 +955,7 @@ ja: {
   xmap: "地図を画像で保存", nearH: "道沿いで知られている古代の場所", nearP: "Pleiades、Digital Atlas of the Roman Empire、Trismegistosに登録された場所のうち、道の近くにあるものを探し、何マイル目にあたるかを示します。", nearD: "範囲（メートル）", find: "場所を探す", sure: "位置が正確なものだけ",
   thName: "場所", thDist: "道からの距離", thPrec: "登録された精度", nCsv: "一覧をCSVで保存", nGeo: "一覧をGeoJSONで保存", nearN: "灰色の場所は、精度の登録がないか、指定した範囲より粗いため、実際には別の位置にある可能性があります。Trismegistosの年代は、その場所に言及する文書の年代です。宿駅の中には、古代の旅程表のマイル数から位置が推定されたものもあり、それだけでは道筋の証明になりません。",
   nFound: "{m}メートル以内に{n}か所あります。", nNone: "{m}メートル以内に登録された場所はありません。", nLoad: "場所を読み込んでいます…", nFail: "場所の一覧を読み込めませんでした。接続を確認して、もう一度お試しください。", badBuf: "50～5,000メートルの範囲で指定してください。", mapFail: "画像を作成できませんでした。古代の地図でお試しください。",
-  title: "Ancient Milestones：道の長さをローマ・マイル、スタディオン、パラサングで測る",
+  title: "ArchaeoloGIS：道の長さをローマ・マイル、スタディオン、パラサングで測る",
   lead: "道を描くか、お手持ちのデータを読み込んで、古代の単位で測ってみましょう。ローマ・マイル、ギリシアのスタディオン、ペルシアのパラサングに対応しています。無料で、登録もインストールも不要です。",
   draw: "道を描く", finish: "描き終える", undo: "1点戻す", load: "道のGeoJSONを読み込む", sample: "例：アッピア街道",
   drop: "ファイルを地図にドロップしても読み込めます。GPXとKMLにも対応しています。", unit: "古代の単位", len: "1単位の長さ（メートル）", rev: "反対側の端から数える",
@@ -965,7 +965,7 @@ ja: {
   tabP: "古代の単位は一定ではなく、地域、時代、著者によって異なりました。そのため、ここに示す値はすべて刊行された研究に基づいています。上のパネルで独自の値を入力することもできます。", refs: "参考文献",
   useH: "使い道", use1: "発見、復元、または推定された古代の道筋の妥当性を検証する。", use2: "失われたマイルストーンと、それに続くマイルストーンのおおよその位置を探す。", use3: "GPSにマイルの位置を入れてローマ街道を歩く。", use4: "ストラボンのスタディオンやクセノポンのパラサングを地図上の場所に置き換える。",
   useP: "点は計算上の位置です。精度は道の描き方によって変わります。勾配は考慮していません。", mapP: "古代の道はItiner-eのデータで、ローマ時代（紀元前300年頃〜紀元300年頃）のものです。太い線が主要道、細い破線が二次的な道で、二次的な道は最も拡大した段階では消えます。濃い線は位置が確実、薄い線は推定、点線は仮説です。確実なのは全体の約3%だけです。道にカーソルを合わせると名前が表示されます。拡大すると下にOpenStreetMapが表示され、DAREの場所にPleiades（紫の点）とTrismegistos（赤い点）の場所が加わります。斜体の地名は街道の宿駅です。海岸線は現代のものです。",
-  fromH: "このツールについて", from1: "Paolo RosatiによるQGIS用の無料プラグイン", from2: "の「Tabula Peutingeriana」スクリプトから生まれました。", cite: "方法を引用する場合：",
+  fromH: "このツールについて", from1: "このプラットフォームは、同じ名前のQGIS用プラグイン", from2: "のTabula Peutingerianaスクリプトから生まれました。どちらも無料で、Paolo Rosatiが作成しています。", cite: "方法を引用する場合：",
   badUnit: "単位の長さは50～50,000メートルの範囲で入力してください。", notLL: "座標が経度・緯度ではありません。レイヤーをEPSG:4326（WGS 84）で書き出し直してください。", damaged: "ファイルが破損しているため読み込めません。",
   noLine: "線が見つかりません。道が線またはトラックとして含まれているファイルが必要です。", one: "{f}：1本の道を読み込みました。", many: "{f}：{n}本の道を読み込みました。それぞれの始点から数えます。",
   big: "ファイルが30MBを超えています。線を簡略化してからもう一度お試しください。", invalid: "有効なGeoJSON、GPX、KMLファイルではありません。",
@@ -1307,7 +1307,7 @@ function loadText(name, t) {
   }
   r = r.filter(function (x) { return x.pts.length > 1; });
   if (!r.length) throw new Error(T("noLine"));
-  stopDraw(); roads = r; offsetM = 0; showOffset(); render(true);
+  stopDraw(); roads = r; offsetM = 0; showOffset(); render(true); findPlaces();
   say(T(r.length === 1 ? "one" : "many").replace("{n}", r.length).replace("{f}", function () { return name; }));
 }
 function take(f) {
@@ -1333,18 +1333,18 @@ $("draw").addEventListener("click", function () {
   } else {
     if (drawn.length > 1) roads = [{ name: "Drawn road", pts: drawn.slice() }];
     var had = drawn.length > 1; if (!had) { offsetM = keepOff; showOffset(); } stopDraw(); render();
-    say(had ? T("done") : T("two"));
+    say(had ? T("done") : T("two")); findPlaces();
   }
 });
 $("undo").addEventListener("click", function () { drawn.pop(); render(); });
 /* a double click ends the road at the last point */
 var leftAt = 0, leftPt = null;
 map.on("click", function (e) {
-  if (!drawing) return; var t = Date.now(), twice = leftPt && t - leftAt < 400 && e.containerPoint.distanceTo(leftPt) < 7; leftAt = t; leftPt = e.containerPoint;
+  if (!drawing) { clicked(e); return; } var t = Date.now(), twice = leftPt && t - leftAt < 400 && e.containerPoint.distanceTo(leftPt) < 7; leftAt = t; leftPt = e.containerPoint;
   if (twice) { if (drawn.length > 1) $("draw").click(); return; }
   var p = e.latlng.wrap(), s = snap(e.latlng); unhook(); drawn.push(s ? [s.lon, s.lat] : [p.lng, p.lat]); render();
 });
-$("sample").addEventListener("click", function () { stopDraw(); sample(); });
+$("sample").addEventListener("click", function () { stopDraw(); sample(); findPlaces(); });
 function sample() { roads = [{ name: "Via Appia, Rome to Terracina", pts: APPIA }]; offsetM = 1480; showOffset(); render(true); say(T("ex")); }
 
 UNITS.forEach(function (u) { var o = document.createElement("option"); o.value = u[0]; $("unit").appendChild(o); });
@@ -1354,7 +1354,7 @@ $("off").addEventListener("input", function () { var v = Number(this.value); off
 function setPeriod() { var p = unit()[8]; $("from").value = p ? p[0] : ""; $("to").value = p ? p[1] : ""; }
 ["from", "to"].forEach(function (k) { $(k).addEventListener("input", function () { render(); }); });
 $("undated").addEventListener("change", function () { render(); });
-$("reverse").addEventListener("change", function () { render(); });
+$("reverse").addEventListener("change", function () { render(); findPlaces(); });
 
 /* exporting */
 function save(name, type, text) {
@@ -1365,15 +1365,15 @@ function save(name, type, text) {
 function esc(s) { return String(s).replace(/[<>&"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; }); }
 function each(fn) { var o = []; results.forEach(function (r) { r.stones.forEach(function (s) { o.push(fn(r, s)); }); }); return o; }
 $("xGeo").addEventListener("click", function () {
-  save("ancient_milestones.geojson", "application/geo+json", JSON.stringify({ type: "FeatureCollection", features: each(function (r, s) {
+  save("archaeologis.geojson", "application/geo+json", JSON.stringify({ type: "FeatureCollection", features: each(function (r, s) {
     return { type: "Feature", properties: { road: r.name, number: s.n, numeral: num(s.n), unit: unit()[1], unit_m: mileLength(), unit_source: mileLength() === unit()[3] ? unit()[6] : "", distance_m: Math.round(s.m) }, geometry: { type: "Point", coordinates: [+s.lon.toFixed(7), +s.lat.toFixed(7)] } }; }) }));
 });
 $("xGpx").addEventListener("click", function () {
-  save("ancient_milestones.gpx", "application/gpx+xml", '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Ancient Milestones" xmlns="http://www.topografix.com/GPX/1/1">\n' +
+  save("archaeologis.gpx", "application/gpx+xml", '<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="ArchaeoloGIS" xmlns="http://www.topografix.com/GPX/1/1">\n' +
     each(function (r, s) { return '<wpt lat="' + s.lat.toFixed(7) + '" lon="' + s.lon.toFixed(7) + '"><name>' + both(s.n) + "</name><desc>" + esc(r.name) + ", " + esc(unit()[1]) + " " + s.n + "</desc></wpt>"; }).join("\n") + "\n</gpx>");
 });
 $("xCsv").addEventListener("click", function () {
-  save("ancient_milestones.csv", "text/csv", "\ufeffroad,number,numeral,unit,unit_m,distance_m,longitude,latitude\r\n" + each(function (r, s) {
+  save("archaeologis.csv", "text/csv", "\ufeffroad,number,numeral,unit,unit_m,distance_m,longitude,latitude\r\n" + each(function (r, s) {
     var n = r.name.replace(/"/g, '""'); if (/^[=+\-@\t\r]/.test(n)) n = "'" + n;
     return '"' + n + '",' + [s.n, num(s.n), unit()[1], mileLength(), Math.round(s.m), s.lon.toFixed(7), s.lat.toFixed(7)].join(","); }).join("\r\n"));
 });
@@ -1417,6 +1417,20 @@ finder.onAdd = function () {
 };
 finder.addTo(map); (function () { var c = finder.getContainer(); c.parentNode.insertBefore(c, c.parentNode.firstChild); })();
 function unpin() { if (pin) { pin.remove(); pin = null; } }
+/* closer to a point of the map or of the list, marked with its name */
+function closer(lat, lon, text) {
+  var z = map.getZoom(); unpin(); map.setView([lat, lon], z < 14 ? 14 : Math.min(z + 1, 17));
+  if (!APP) { var b = map.getContainer().getBoundingClientRect(); if (b.top < -b.height * .4 || b.bottom > window.innerHeight + b.height * .4) map.getContainer().scrollIntoView({ block: "center", behavior: "smooth" }); }
+  var t = document.createElement("span"); t.textContent = text;
+  pin = L.circleMarker([lat, lon], { radius: 11, color: "#fff", weight: 3, fillColor: "#7a1f0c", fillOpacity: 1, interactive: false }).addTo(map).bindTooltip(t, { permanent: true, direction: "top", offset: [0, -12] });
+}
+function placeText(p) { return p.name + (p.from === undefined ? "" : ", " + years(p.from) + " \u2013 " + years(p.to)) + " (" + SRC[p.src][0] + " " + p.id + ")"; }
+function clicked(e) {
+  if (pointed) { closer(pointed.lat, pointed.lon, placeText(pointed)); return; }
+  var s = placeNear(e.latlng, 10), best = null, d = 9;
+  results.forEach(function (r) { r.stones.forEach(function (q) { if (q.n % shown.every) return; var m = map.latLngToContainerPoint([q.lat, q.lon]).distanceTo(e.containerPoint); if (m < d) { d = m; best = q; } }); });
+  if (s) closer(s.lat, s.lon, s.name); else if (best) closer(best.lat, best.lon, U(unit(), 1) + " " + both(best.n)); else unpin();
+}
 function goTo(p) {
   var r = p.r; unpin(); $("seek").value = r[1]; showHits([]); map.setView([r[3], r[2]], Math.max(12, Math.min(map.getZoom(), 14)));
   var t = document.createElement("span"); t.textContent = r[1] + (r[5] === undefined ? "" : ", " + years(r[5]) + " \u2013 " + years(r[6])) + " (" + SRC[p.k][0] + " " + r[0] + ")";
@@ -1488,7 +1502,7 @@ function nearRender() {
   $("nearOut").hidden = !found.rows.length;
   $("nearT").replaceChildren.apply($("nearT"), rows.map(function (p) {
     var t = document.createElement("tr"); if (vague(p)) t.className = "vague"; p.row = t;
-    t.addEventListener("mouseenter", function () { lit(p); }); t.addEventListener("mouseleave", function () { lit(null); }); t.addEventListener("focusin", function () { lit(p); }); t.addEventListener("focusout", function () { lit(null); });
+    t.addEventListener("click", function (e) { if (!e.target.closest("a")) closer(p.lat, p.lon, placeText(p)); }); t.addEventListener("mouseenter", function () { lit(p); }); t.addEventListener("mouseleave", function () { lit(null); }); t.addEventListener("focusin", function () { lit(p); }); t.addEventListener("focusout", function () { lit(null); });
     var c = function (s, n) { var d = document.createElement("td"); d.textContent = s; if (n) d.className = "num"; t.appendChild(d); return d; };
     var at = (p.m + offsetM) / u, near = Math.round(at), cell = c((many ? p.road + ", " : "") + at.toLocaleString(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
     if (num(near)) { var o = document.createElement("b"); o.className = "old"; o.textContent = num(near); cell.appendChild(o); }
@@ -1527,9 +1541,8 @@ function roadNear(at, px) {
   return best;
 }
 /* drawing can hold on to what is on the map: first the places, then the roads */
-function snap(at) {
-  if (!$("snap").checked) return null;
-  var z = map.getZoom(), k = Math.pow(2, z), c = map.project(at, z), best = null, d = 13 * 13, p = period();
+function placeNear(at, px) {
+  var z = map.getZoom(), k = Math.pow(2, z), c = map.project(at, z), best = null, d = px * px;
   var see = function (x, y, lat, lon, name) { var m = (x * k - c.x) * (x * k - c.x) + (y * k - c.y) * (y * k - c.y); if (m < d) { d = m; best = { lat: lat, lon: lon, name: name }; } };
   if (map.hasLayer(ancient)) {
     if (z >= 5) BASE.places.forEach(function (q) { if (q[3] === 2 && z < 8 || q[3] === 3 && z < 9 || !inTime(q[4], q[5])) return; see(q.pt.x, q.pt.y, q[2], q[1], q[0]); });
@@ -1537,7 +1550,11 @@ function snap(at) {
   }
   listed().forEach(function (q) { var t = L.CRS.EPSG3857.latLngToPoint(L.latLng(q.lat, q.lon), 0); see(t.x, t.y, q.lat, q.lon, q.name); });
   if (map.hasLayer(walls) && z >= 13 && wallsSeen().indexOf("g") >= 0) WALLS.g.forEach(function (q) { var t = L.CRS.EPSG3857.latLngToPoint(L.latLng(q[2], q[1]), 0); see(t.x, t.y, q[2], q[1], q[0]); });
-  if (best || !map.hasLayer(ancient) || p && p[1] < -312) return best;
+  return best;
+}
+function snap(at) {
+  if (!$("snap").checked) return null;
+  var p = period(), best = placeNear(at, 13); if (best || !map.hasLayer(ancient) || p && p[1] < -312) return best;
   var r = roadNear(at, 10); if (!r) return null; var l = L.CRS.EPSG3857.pointToLatLng(L.point(r.x, r.y), 0);
   return { lat: l.lat, lon: l.lng, name: r.s.n || T(r.s.k > 2 ? "rMain" : "rMinor"), road: true };
 }
@@ -1572,7 +1589,11 @@ function nearDraw() { lit(null); pointed = null;
     L.circleMarker([p.lat, p.lon], { radius: 4, color: "#6b2545", weight: vague(p) ? 1.5 : 1, fill: true, fillColor: vague(p) ? "#fbf8f3" : "#6b2545", fillOpacity: .9 }).bindTooltip(tip).addTo(layer);
   });
 }
-$("find").addEventListener("click", function () {
+$("buf").addEventListener("change", function () { if (!drawing && roads.length) findPlaces(); });
+$("find").addEventListener("click", findPlaces);
+/* starts by itself when a road is drawn or loaded */
+function findPlaces() {
+  if (drawing || !roads.length) return;
   var b = Number($("buf").value); if (!(b >= 50 && b <= 5000)) { $("nearMsg").textContent = T("badBuf"); return; }
   $("nearMsg").textContent = T("nLoad"); $("find").disabled = true;
   loadPlaces().then(function () {
@@ -1580,7 +1601,7 @@ $("find").addEventListener("click", function () {
     var rev = $("reverse").checked, list = roads.map(function (r) { return { name: r.name, pts: rev ? r.pts.slice().reverse() : r.pts }; });
     found = { rows: search(list, b), buffer: b, roads: roads, reverse: rev }; render();
   }).catch(function () { $("nearMsg").textContent = T("nFail"); }).then(function () { $("find").disabled = drawing || !roads.length; });
-});
+}
 $("sure").addEventListener("change", function () { render(); });
 $("nGeo").addEventListener("click", function () {
   save("places_along_the_road.geojson", "application/geo+json", JSON.stringify({ type: "FeatureCollection", features: listed().map(function (p) {
@@ -1632,7 +1653,7 @@ function picture() {
   g.fillStyle = "#fbf8f3"; g.fillRect(0, H, W, foot); g.fillStyle = "#2e1d12"; g.textBaseline = "alphabetic";
   var fit = function (t, max) { while (t.length > 4 && g.measureText(t).width > max) t = t.slice(0, -2).replace(/\u2026$/, "") + "\u2026"; return t; };
   var mpp = 40075016.7 * Math.cos(map.getCenter().lat * Math.PI / 180) / (256 * Math.pow(2, z)), u = mileLength(), n = [.1, .2, .5, 1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 5000, 10000].filter(function (v) { return v * u / mpp <= 150; }).pop() || .1, w = n * u / mpp;
-  var many = roads.length > 1, title = many ? "Ancient Milestones" : roads[0].name, un = lang === "it" ? U(unit(), 2).charAt(0).toLowerCase() + U(unit(), 2).slice(1) : U(unit(), 2);
+  var many = roads.length > 1, title = many ? "ArchaeoloGIS" : roads[0].name, un = lang === "it" ? U(unit(), 2).charAt(0).toLowerCase() + U(unit(), 2).slice(1) : U(unit(), 2);
   g.font = "21px " + serif; g.fillText(fit(title, W - w - 70), 18, H + 32);
   g.font = '14px "Gill Sans",Calibri,"Trebuchet MS",sans-serif'; g.fillText(fit((shown.total / u).toLocaleString(lang, { maximumFractionDigits: 1 }) + " " + un + ", " + (shown.total / 1000).toLocaleString(lang, { maximumFractionDigits: 1 }) + " km", W - w - 70), 18, H + 54);
   g.textAlign = "right"; g.fillText(n.toLocaleString(lang) + " " + un, W - 18, H + 28); g.textAlign = "left";
@@ -1641,7 +1662,7 @@ function picture() {
   var credit = (old || close ? "\u00a9 OpenStreetMap contributors." : "") + (old ? "" : (close ? " " : "") + "Roads: Itiner-e, CC BY. Places: Digital Atlas of the Roman Empire" + (close ? " and Trismegistos, CC BY-SA, Pleiades, CC BY." : ", CC BY-SA.") + (close ? "" : " Coast: Natural Earth."));
   if (!close && listed().some(function (p) { return p.src === "P"; })) credit += " Pleiades, CC BY."; if (old && listed().some(function (p) { return p.src === "D"; })) credit += " DARE, CC BY-SA."; if (!close && listed().some(function (p) { return p.src === "T"; })) credit += " Trismegistos, CC BY-SA."; if (town.length) credit += " SITAR, CC BY-SA.";
   g.fillText(fit(credit + " archeorosati.github.io/archaeoloGIS", W - 36), 18, H + 78);
-  try { c.toBlob(function (b) { if (!b) { say(T("mapFail"), true); return; } save("ancient_milestones_map.png", "image/png", b); }, "image/png"); } catch (e) { say(T("mapFail"), true); }
+  try { c.toBlob(function (b) { if (!b) { say(T("mapFail"), true); return; } save("archaeologis_map.png", "image/png", b); }, "image/png"); } catch (e) { say(T("mapFail"), true); }
 }
 
 /* language and currency: from the browser settings, never from the network address */

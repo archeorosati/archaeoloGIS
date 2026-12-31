@@ -1,6 +1,6 @@
-# Ancient Milestones
+# ArchaeoloGIS
 
-Web page that measures a road in ancient units: Roman miles, Gallic leagues, Greek stadia, Persian parasangs, Egyptian iteru and Mesopotamian bēru. It grew out of the Tabula Peutingeriana script of ArchaeoloGIS.
+Web page that measures a road in ancient units: Roman miles, Gallic leagues, Greek stadia, Persian parasangs, Egyptian iteru and Mesopotamian bēru. It grew out of the Tabula Peutingeriana script of the QGIS plugin of the same name.
 
 - Author: Paolo Rosati
 - Code: GPL-3.0
