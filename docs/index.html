@@ -1287,7 +1287,7 @@ var timeKey = "", shown = null, found = null, SRC = {
 function loadPlaces() {
   if (window.PLACES) return Promise.resolve();
   return new Promise(function (ok, no) {
-    var s = document.createElement("script"); s.src = "places.js"; s.onload = function () { window.PLACES ? ok() : no(); };
+    var s = document.createElement("script"); s.src = "places.js?v=19435b50"; s.onload = function () { window.PLACES ? ok() : no(); };
     s.onerror = function () { s.remove(); no(); }; document.head.appendChild(s);
   });
 }
